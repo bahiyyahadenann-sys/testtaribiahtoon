@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TarbiahToon — Platform Komik Tarbiah & Dakwah Santai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            comic: ['"Patrick Hand"', 'cursive'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00AEEC',
+              cyanDark: '#0093C9',
+              pink: '#FB7299',
+              emerald: '#10B981',
+              darkBg: '#121318',
+              darkCard: '#1D1F27',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Sembunyikan scrollbar tetapi kekalkan fungsi tatal */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .comic-card-hover:hover .comic-cover { transform: scale(1.06); }
+  </style>
+</head>
+<body class="bg-[#F6F7F9] text-slate-800 dark:bg-brand-darkBg dark:text-slate-100 transition-colors duration-200 font-sans">
+
+  <!-- NAVBAR (Gaya Bilibili Comics) -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-brand-darkCard/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Logo & Pautan Utama -->
+      <div class="flex items-center gap-8">
+        <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-emerald flex items-center justify-center text-white shadow-md shadow-brand-cyan/25 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Tarbiah<span class="text-brand-cyan">Toon</span></span>
+            <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Komik Berhikmah</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+          <a href="#terkini" class="text-brand-cyan">Utama</a>
+          <a href="#jadual" class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition">Jadual Harian</a>
+          <a href="#carta" class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition">Carta Popular</a>
+          <button onclick="showSavedComics()" class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition flex items-center gap-1.5">
+            <span>Simpanan</span>
+            <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-brand-pink text-white font-bold">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bar Carian & Butang -->
+      <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
+        <div class="relative w-full max-w-xs hidden sm:block">
+          <input id="searchInput" type="text" placeholder="Cari komik, penulis, atau topik..." 
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-cyan focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- Tukar Tema (Gelap/Cerah) -->
+        <button onclick="toggleTheme()" title="Tukar Mod Paparan" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button onclick="alert('Fungsi Log Masuk & Hantar Karya boleh disambungkan ke pangkalan data seperti Supabase atau Firebase!')" 
+          class="px-4 py-2 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
+          Hantar Karya
+        </button>
+      </div>
+    </div>
+
+    <!-- Carian Mobile -->
+    <div class="sm:hidden px-4 pb-3">
+      <input id="searchInputMobile" type="text" placeholder="Cari komik tarbiah..." 
+        class="w-full px-4 py-2 text-sm rounded-full bg-slate-100 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-cyan" />
+    </div>
+  </header>
+
+  <!-- KANDUNGAN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-10">
+
+    <!-- HERO BANNER CAROUSEL (Ala Bilibili Comics) -->
+    <section class="relative rounded-2xl overflow-hidden shadow-lg bg-slate-900">
+      <div id="heroSlider" class="relative h-[300px] sm:h-[360px] md:h-[400px] flex transition-transform duration-500 ease-out">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <!-- Butang Kawalan Slaid -->
+      <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Penunjuk Titik Slaid -->
+      <div id="heroDots" class="absolute bottom-4 right-6 flex gap-2"></div>
+    </section>
+
+    <!-- PENAPIS GENRE (Pills) -->
+    <section id="terkini">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+          <span class="w-1.5 h-6 rounded-full bg-brand-cyan inline-block"></span>
+          Koleksi Komik Tarbiah
+        </h2>
+        <div id="genrePills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+
+      <!-- GRID KOMIK UTAMA -->
+      <div id="comicGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- SEKSYEN JADUAL MINGGUAN + CARTA POPULAR (Layout 2 Kolum Ala Bilibili) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+      
+      <!-- Kiri: Jadual Kemas Kini Harian (8 Kolum) -->
+      <div id="jadual" class="lg:col-span-8 bg-white dark:bg-brand-darkCard rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+              <span class="text-brand-emerald">📅</span> Jadual Kemas Kini
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Episod baharu diterbitkan jam 8:00 malam setiap hari</p>
+          </div>
+        </div>
+
+        <!-- Tab Hari -->
+        <div id="dayTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-700 pb-3 mb-5">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <!-- Senarai Komik Hari Dipilih -->
+        <div id="scheduleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+
+      <!-- Kanan: Carta Popular TarbiahToon (4 Kolum) -->
+      <div id="carta" class="lg:col-span-4 bg-white dark:bg-brand-darkCard rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-xl font-extrabold flex items-center gap-2">
+            <span class="text-brand-pink">🔥</span> Carta Popular
+          </h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-pink/10 text-brand-pink">Minggu Ini</span>
+        </div>
+
+        <div id="rankingList" class="space-y-4">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-darkCard py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800 dark:text-white">Tarbiah<span class="text-brand-cyan">Toon</span></span>
+        <span>•</span>
+        <span>Menyampaikan hikmah melalui seni lukis & cerita.</span>
+      </div>
+      <p class="text-xs">© 2026 TarbiahToon. Prototaip Antaramuka Ala Bilibili Comics.</p>
+    </div>
+  </footer>
+
+
+  <!-- MODAL 1: BUTIRAN KOMIK & SENARAI EPISOD -->
+  <div id="comicDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-brand-darkCard w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 my-auto max-h-[90vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="relative p-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-col sm:flex-row gap-5">
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">✕</button>
+        
+        <div id="modalCover" class="w-32 sm:w-36 aspect-[3/4] rounded-xl overflow-hidden shadow-lg shrink-0 mx-auto sm:mx-0"></div>
+        
+        <div class="flex-1 flex flex-col justify-between text-center sm:text-left">
+          <div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+              <span id="modalGenre" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-brand-cyan text-white"></span>
+              <span id="modalStatus" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"></span>
+            </div>
+            <h3 id="modalTitle" class="text-2xl font-extrabold mb-1"></h3>
+            <p id="modalAuthor" class="text-xs text-slate-300 mb-3"></p>
+            <p id="modalSynopsis" class="text-sm text-slate-200 leading-relaxed line-clamp-3"></p>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-start gap-3 mt-4">
+            <button id="readFirstBtn" class="px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-bold text-sm shadow-md transition">
+              Mula Membaca
+            </button>
+            <button id="bookmarkBtn" onclick="toggleBookmark()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition flex items-center gap-1.5">
+              <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Simpan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senarai Episod -->
+      <div class="p-6 overflow-y-auto flex-1">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-bold text-base">Senarai Episod</h4>
+          <span id="episodeCountText" class="text-xs text-slate-500"></span>
+        </div>
+        <div id="episodeList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL 2: PEMBACA KOMIK MENEGAK (WEBTOON READER) -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-[#111216] text-slate-100 flex flex-col">
+    <!-- Bar Atas Reader -->
+    <div class="h-14 px-4 sm:px-6 bg-[#1A1C23] border-b border-slate-800 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="closeReader()" class="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1 text-sm font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Kembali
+        </button>
+        <div class="truncate">
+          <span id="readerComicTitle" class="font-bold text-sm text-white block truncate"></span>
+          <span id="readerEpisodeTitle" class="text-xs text-brand-cyan block truncate"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="prevEpisode()" id="btnPrevEp" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold disabled:opacity-40">← Ep Sebelum</button>
+        <button onclick="nextEpisode()" id="btnNextEp" class="px-3 py-1.5 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs font-semibold disabled:opacity-40">Ep Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- Kanvas Komik Menegak (Scrollable) -->
+    <div id="readerScrollContainer" class="flex-1 overflow-y-auto py-8 px-4 flex flex-col items-center">
+      <div id="readerPanels" class="w-full max-w-xl space-y-6">
+        <!-- Panel Komik SVG / Imej akan dipaparkan di sini -->
+      </div>
+
+      <!-- Kata-kata Hikmah & Komen Di Penghujung Episod -->
+      <div class="w-full max-w-xl mt-10 bg-[#1A1C23] rounded-2xl p-6 border border-slate-800">
+        <div class="text-center pb-6 border-b border-slate-800">
+          <span class="text-xs uppercase tracking-widest text-brand-emerald font-bold">Mesej Tarbiah Episod Ini</span>
+          <p id="readerQuote" class="mt-2 text-base font-medium italic text-slate-200"></p>
+        </div>
+
+        <div class="pt-5">
+          <h5 class="font-bold text-sm mb-3">Komen Pembaca (3)</h5>
+          <div class="space-y-3 text-xs">
+            <div class="bg-slate-800/60 p-3 rounded-xl">
+              <span class="font-bold text-brand-cyan">Aiman_99:</span> Sentap tapi sangat bermanfaat! Teruskan berkarya min 👍
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-xl">
+              <span class="font-bold text-brand-pink">NurulHuda:</span> Lukisan makin kemas. Peringatan yang tepat pada masanya.
+            </div>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <input id="commentInput" type="text" placeholder="Tulis kata-kata positif..." class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs focus:outline-none focus:border-brand-cyan">
+            <button onclick="addQuickComment()" class="px-4 py-2 rounded-lg bg-brand-cyan text-white text-xs font-bold">Hantar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT DATA & INTERAKTIVITI -->
+  <script>
+    // 1. PANGKALAN DATA KOMIK CONTOH
+    const comicsData = [
+      {
+        id: 'kopi-kopiah',
+        title: 'Kopi & Kopiah',
+        author: 'Ustaz Lukis',
+        genre: 'Dakwah Santai',
+        day: 'Isnin',
+        status: 'Sedang Berjalan',
+        rating: '4.9',
+        views: '128K',
+        bgGradient: 'from-amber-600 to-stone-800',
+        badge: 'BARU',
+        synopsis: 'Kisah santai dua sahabat serumah di Kuala Lumpur yang menghadapi cabaran kerja, kewangan, dan ibadah harian dengan secawan kopi dan tazkirah ringkas.',
+        heroDesc: 'Antara kesibukan kota dan ketenangan sujud — temui hikmah dalam secawan kopi pagi.',
+        episodes: [
+          {
+            title: 'Ep 1: Subuh Yang Tertangguh Tatott lah',
+            date: '14 Dis 2026',
+            quote: '"Solat bukan sekadar kewajipan yang membebankan, ia adalah rehat bagi jiwa yang penat."',
+            panels: [
+              'images/ep1-1.jpeg'
+           ]
+          },
+          {
+            title: 'Ep 2: Niat Kerana Siapa?',
+            date: '16 Dis 2026',
+            quote: '"Amalan yang kecil boleh menjadi besar kerana niat yang ikhlas."',
+            panels: [
+              { scene: 'coffee', speaker: 'Luqman', text: 'Fuh, harini aku belanja satu pejabat nasi lemak! Nak post kat story lah.' },
+              { scene: 'pray', speaker: 'Hafiz', text: 'Bagus bersedekah, tapi hati-hati. Jangan sampai pahala habis ditelan rasa ingin dipuji.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'diari-mujahid',
+        title: 'Diari Mujahid',
+        author: 'Studio Qalam',
+        genre: 'Remaja',
+        day: 'Selasa',
+        status: 'Sedang Berjalan',
+        rating: '4.8',
+        views: '95K',
+        bgGradient: 'from-cyan-600 to-blue-900',
+        badge: 'POPULAR',
+        synopsis: 'Perjalanan Amir, seorang pelajar universiti yang cuba meninggalkan kawan-kawan toksik dan memulakan langkah hijrah walaupun penuh ujian.',
+        heroDesc: 'Hijrah itu bukan bermakna terus sempurna, tetapi berani melangkah keluar dari kegelapan.',
+        episodes: [
+          {
+            title: 'Ep 1: Langkah Pertama',
+            date: '15 Dis 2026',
+            quote: '"Allah tidak melihat seberapa laju kamu berjalan, tetapi keikhlasanmu untuk tidak berhenti."',
+            panels: [
+              { scene: 'alarm', speaker: 'Amir', text: 'Dulu aku fikir solat penuh 5 waktu tu susah sangat...' },
+              { scene: 'sun', speaker: 'Amir', text: 'Tapi bila dah mula jaga satu demi satu, hati rasa lapang yang luar biasa.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'jejak-alfatih',
+        title: 'Jejak Al-Fatih',
+        author: 'Ikram Sejarah',
+        genre: 'Sejarah Islam',
+        day: 'Rabu',
+        status: 'Sedang Berjalan',
+        rating: '5.0',
+        views: '210K',
+        bgGradient: 'from-emerald-700 to-slate-900',
+        badge: 'TOP 1',
+        synopsis: 'Adaptasi visual kisah kepimpinan, disiplin ilmu, dan keberanian Sultan Muhammad Al-Fatih seawal usia remaja.',
+        heroDesc: 'Sebaik-baik raja adalah rajanya, dan sebaik-baik tentera adalah tenteranya.',
+        episodes: [
+          {
+            title: 'Ep 1: Guru & Murid',
+            date: '12 Dis 2026',
+            quote: '"Kejayaan besar lahir daripada disiplin yang dibina dalam senyap."',
+            panels: [
+              { scene: 'pray', speaker: 'Sheikh Aqsyamsuddin', text: 'Ilmu tanpa adab ibarat pedang di tangan orang yang buta.' },
+              { scene: 'sun', speaker: 'Muhammad Muda', text: 'Saya berjanji akan menuntut ilmu dan menjaga solat malam, wahai guru.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'nota-aisyah',
+        title: 'Nota Hati Aisyah',
+        author: 'Kakak Melukis',
+        genre: 'Keluarga',
+        day: 'Khamis',
+        status: 'Tamat',
+        rating: '4.9',
+        views: '84K',
+        bgGradient: 'from-rose-500 to-purple-900',
+        badge: 'TAMAT',
+        synopsis: 'Himpunan komik pendek tentang kasih sayang ibu bapa, kesabaran dalam rumah tangga, dan memelihara maruah seorang muslimah.',
+        heroDesc: 'Rumah tangga yang tenang dibina dengan kata-kata lembut dan doa di sepertiga malam.',
+        episodes: [
+          {
+            title: 'Ep 1: Doa Ibu Tanpa Henti',
+            date: '10 Dis 2026',
+            quote: '"Redha Allah terletak pada redha kedua ibu bapa."',
+            panels: [
+              { scene: 'coffee', speaker: 'Aisyah', text: 'Mak, kenapa mak selalu masak makanan kegemaran Aisyah bila Aisyah balik?' },
+              { scene: 'sun', speaker: 'Ibu', text: 'Sebab mak tahu anak mak penat bekerja di bandar. Ini cara mak peluk kamu.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bilik-404',
+        title: 'Bilik Sewa 404',
+        author: 'Komik Dakwah MY',
+        genre: 'Dakwah Santai',
+        day: 'Jumaat',
+        status: 'Sedang Berjalan',
+        rating: '4.7',
+        views: '72K',
+        bgGradient: 'from-indigo-600 to-violet-900',
+        badge: 'BARU',
+        synopsis: 'Komedi situasi 4 orang bujang yang tinggal di rumah flat. Setiap insiden lucu pasti berakhir dengan teguran adab yang menusuk kalbu.',
+        heroDesc: 'Gelak tawa yang disulami teguran halus tentang adab berjiran dan amanah.',
+        episodes: [
+          {
+            title: 'Ep 1: Wifi & Amanah',
+            date: '13 Dis 2026',
+            quote: '"Menjaga hak orang lain walaupun sekecil bil elektrik adalah tanda iman."',
+            panels: [
+              { scene: 'alarm', speaker: 'Zaki', text: 'Eh, siapa tukar password wifi rumah ni?!' },
+              { scene: 'coffee', speaker: 'Dani', text: 'Bulan lepas kau kata nak bayar bahagian kau, tapi sampai sekarang senyap!' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cahaya-tirai',
+        title: 'Cahaya Di Sebalik Tirai',
+        author: 'ImanArt',
+        genre: 'Adab & Akhlak',
+        day: 'Sabtu',
+        status: 'Sedang Berjalan',
+        rating: '4.8',
+        views: '64K',
+        bgGradient: 'from-teal-600 to-emerald-900',
+        badge: 'PILIHAN',
+        synopsis: 'Menghidupkan kembali sunnah-sunnah kecil dalam pergaulan: memberi salam, senyum, memuliakan tetamu dan menahan marah.',
+        heroDesc: 'Akhlak yang mulia adalah dakwah paling kuat tanpa perlu sepatah kata.',
+        episodes: [
+          {
+            title: 'Ep 1: Kuasa Senyuman',
+            date: '11 Dis 2026',
+            quote: '"Senyumanmu di hadapan saudaramu adalah sedekah."',
+            panels: [
+              { scene: 'sun', speaker: 'Nadia', text: 'Hari ni pelanggan marah-marah, tapi aku cuba senyum dan sabar. Rupanya dia baru kehilangan kerja.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'tazkirah-5min',
+        title: 'Tazkirah 5 Minit',
+        author: 'Minda Tarbiah',
+        genre: 'Adab & Akhlak',
+        day: 'Ahad',
+        status: 'Sedang Berjalan',
+        rating: '4.9',
+        views: '112K',
+        bgGradient: 'from-orange-500 to-red-800',
+        badge: 'HOT',
+        synopsis: 'Komik infografik 4 panel yang membincangkan isu semasa media sosial, adab mengumpat (ghibah), dan kesihatan mental menurut Islam.',
+        heroDesc: 'Ringkas, padat, dan sesuai dibaca sebelum memulakan minggu baharu.',
+        episodes: [
+          {
+            title: 'Ep 1: Jari Yang Menulis',
+            date: '14 Dis 2026',
+            quote: '"Setiap komen yang kita taip di internet akan disoal di akhirat kelak."',
+            panels: [
+              { scene: 'alarm', speaker: 'Pencerita', text: 'Sebelum tekan butang "Post" untuk mengecam seseorang... berhenti 5 saat.' },
+              { scene: 'pray', speaker: 'Pencerita', text: 'Tanya diri: Adakah malaikat Raqib dan Atid gembira mencatat ayat ini?' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const genres = ['Semua', 'Dakwah Santai', 'Remaja', 'Sejarah Islam', 'Adab & Akhlak', 'Keluarga'];
+    const days = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+
+    // Keadaan Aplikasi (State)
+    let state = {
+      genre: 'Semua',
+      search: '',
+      day: 'Isnin',
+      slideIndex: 0,
+      showOnlySaved: false,
+      bookmarks: JSON.parse(localStorage.getItem('tarbiahtoon_bookmarks') || '[]'),
+      activeComicId: null,
+      activeEpisodeIdx: 0
+    };
+
+    // 2. INISIALISASI HALAMAN
+    function init() {
+      renderHero();
+      renderGenrePills();
+      renderComicGrid();
+      renderDayTabs();
+      renderScheduleGrid();
+      renderRanking();
+      updateSavedBadge();
+
+      // Auto-slide Hero setiap 6 saat
+      setInterval(() => nextSlide(), 6000);
+
+      // Event listener carian
+      const handleSearch = (e) => {
+        state.search = e.target.value.toLowerCase();
+        state.showOnlySaved = false;
+        renderComicGrid();
+      };
+      document.getElementById('searchInput').addEventListener('input', handleSearch);
+      document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
+    }
+
+    // 3. FUNGSI HERO SLIDER
+    function renderHero() {
+      const featured = comicsData.slice(0, 3);
+      const slider = document.getElementById('heroSlider');
+      const dots = document.getElementById('heroDots');
+
+      slider.innerHTML = featured.map(comic => `
+        <div class="w-full h-full shrink-0 relative bg-gradient-to-br ${comic.bgGradient} flex items-center px-8 sm:px-14">
+          <!-- Corak Geometrik Islamik Halus -->
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+          
+          <div class="relative z-10 max-w-xl text-white">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold tracking-wider mb-3">
+              ⭐ PILIHAN EDITOR • ${comic.genre.toUpperCase()}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">${comic.title}</h1>
+            <p class="text-sm sm:text-base text-white/85 mb-6 leading-relaxed">${comic.heroDesc}</p>
+            <div class="flex items-center gap-3">
+              <button onclick="openDetail('${comic.id}')" class="px-6 py-2.5 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-bold text-sm shadow-lg shadow-brand-cyan/30 transition">
+                Baca Sekarang
+              </button>
+              <span class="text-xs text-white/75 font-medium">Karya ${comic.author}</span>
+            </div>
+          </div>
+
+          <!-- Poster Mini di Sebelah Kanan (Desktop) -->
+          <div class="hidden md:block ml-auto relative z-10 w-44 aspect-[3/4] rounded-xl shadow-2xl border-2 border-white/20 overflow-hidden rotate-2 hover:rotate-0 transition duration-300 cursor-pointer" onclick="openDetail('${comic.id}')">
+            ${generateCoverArt(comic)}
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = featured.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" class="h-2 rounded-full transition-all ${idx === state.slideIndex ? 'w-7 bg-brand-cyan' : 'w-2 bg-white/50'}"></button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      state.slideIndex = idx;
+      document.getElementById('heroSlider').style.transform = `translateX(-${idx * 100}%)`;
+      renderHeroDots();
+    }
+    function nextSlide() { goToSlide((state.slideIndex + 1) % 3); }
+    function prevSlide() { goToSlide((state.slideIndex + 2) % 3); }
+    function renderHeroDots() {
+      const dots = document.getElementById('heroDots').children;
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = `h-2 rounded-full transition-all ${idx === state.slideIndex ? 'w-7 bg-brand-cyan' : 'w-2 bg-white/50'}`;
+      });
+    }
+
+    // 4. JANA ILUSTRASI KULIT KOMIK (COVER ART SVG)
+    function generateCoverArt(comic) {
+      return `
+        <div class="w-full h-full bg-gradient-to-br ${comic.bgGradient} relative flex flex-col justify-between p-3 text-white select-none">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-black/30 backdrop-blur-sm">${comic.badge}</span>
+            <span class="text-[11px] font-bold text-amber-300">★ ${comic.rating}</span>
+          </div>
+          <!-- Siluet Ilustrasi Abstrak -->
+          <div class="my-auto flex justify-center opacity-30">
+            <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-extrabold text-sm sm:text-base leading-tight drop-shadow">${comic.title}</p>
+            <p class="text-[10px] text-white/80 mt-0.5 truncate">${comic.author}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. PAPARAN GENRE & GRID KOMIK
+    function renderGenrePills() {
+      const container = document.getElementById('genrePills');
+      container.innerHTML = genres.map(g => {
+        const active = !state.showOnlySaved && state.genre === g;
+        return `
+          <button onclick="selectGenre('${g}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            active 
+              ? 'bg-brand-cyan text-white shadow-sm' 
+              : 'bg-white dark:bg-brand-darkCard text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
+          }">${g}</button>
+        `;
+      }).join('');
+    }
+
+    function selectGenre(g) {
+      state.genre = g;
+      state.showOnlySaved = false;
+      renderGenrePills();
+      renderComicGrid();
+    }
+
+    function resetFilters() {
+      state.genre = 'Semua';
+      state.search = '';
+      state.showOnlySaved = false;
+      document.getElementById('searchInput').value = '';
+      renderGenrePills();
+      renderComicGrid();
+    }
+
+    function showSavedComics() {
+      state.showOnlySaved = true;
+      renderGenrePills();
+      renderComicGrid();
+      document.getElementById('terkini').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderComicGrid() {
+      const grid = document.getElementById('comicGrid');
+      const filtered = comicsData.filter(c => {
+        if (state.showOnlySaved) return state.bookmarks.includes(c.id);
+        const matchGenre = state.genre === 'Semua' || c.genre === state.genre;
+        const matchSearch = c.title.toLowerCase().includes(state.search) || 
+                            c.author.toLowerCase().includes(state.search) ||
+                            c.genre.toLowerCase().includes(state.search);
+        return matchGenre && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white dark:bg-brand-darkCard rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+            <p class="text-slate-500 dark:text-slate-400 font-medium">
+              ${state.showOnlySaved ? 'Tiada komik yang disimpan lagi. Klik ikon simpan pada mana-mana komik!' : 'Tiada komik ditemui untuk carian ini.'}
+            </p>
+            <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-brand-cyan hover:underline">Papar Semua Komik</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(comic => `
+        <div onclick="openDetail('${comic.id}')" class="comic-card-hover cursor-pointer group">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-sm border border-slate-200/60 dark:border-slate-800 relative">
+            <div class="comic-cover w-full h-full transition-transform duration-300">
+              ${generateCoverArt(comic)}
+            </div>
+          </div>
+          <div class="mt-2.5 px-0.5">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-cyan transition truncate">${comic.title}</h3>
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <span class="truncate">${comic.genre}</span>
+              <span class="shrink-0">Ep ${comic.episodes.length}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. JADUAL MINGGUAN & CARTA POPULAR
+    function renderDayTabs() {
+      document.getElementById('dayTabs').innerHTML = days.map(d => `
+        <button onclick="selectDay('${d}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${
+          state.day === d 
+            ? 'bg-slate-900 dark:bg-brand-cyan text-white' 
+            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }">${d}</button>
+      `).join('');
+    }
+
+    function selectDay(d) {
+      state.day = d;
+      renderDayTabs();
+      renderScheduleGrid();
+    }
+
+    function renderScheduleGrid() {
+      const items = comicsData.filter(c => c.day === state.day);
+      document.getElementById('scheduleGrid').innerHTML = items.map(c => `
+        <div onclick="openDetail('${c.id}')" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-cyan/10 border border-transparent hover:border-brand-cyan/30 cursor-pointer transition">
+          <div class="w-14 aspect-[3/4] rounded-lg overflow-hidden shrink-0 shadow-sm">
+            ${generateCoverArt(c)}
+          </div>
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold text-brand-emerald uppercase">${c.genre}</span>
+            <h4 class="font-bold text-sm truncate">${c.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${c.episodes[0].title}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRanking() {
+      const sorted = [...comicsData].sort((a, b) => parseInt(b.views) - parseInt(a.views)).slice(0, 5);
+      document.getElementById('rankingList').innerHTML = sorted.map((c, idx) => `
+        <div onclick="openDetail('${c.id}')" class="flex items-center gap-3.5 group cursor-pointer">
+          <span class="w-6 text-center font-extrabold text-lg ${
+            idx === 0 ? 'text-amber-500' : idx === 1 ? 'text-slate-400' : idx === 2 ? 'text-amber-700' : 'text-slate-300 dark:text-slate-600'
+          }">${idx + 1}</span>
+          <div class="w-12 aspect-[3/4] rounded-lg overflow-hidden shrink-0 shadow-sm">
+            ${generateCoverArt(c)}
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-sm group-hover:text-brand-cyan transition truncate">${c.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${c.genre} • ${c.views} bacaan</p>
+          </div>
+          <span class="text-xs font-bold text-amber-500">★ ${c.rating}</span>
+        </div>
+      `).join('');
+    }
+
+    // 7. MODAL BUTIRAN & BOOKMARK
+    function openDetail(comicId) {
+      const comic = comicsData.find(c => c.id === comicId);
+      if (!comic) return;
+      state.activeComicId = comicId;
+
+      document.getElementById('modalCover').innerHTML = generateCoverArt(comic);
+      document.getElementById('modalGenre').textContent = comic.genre;
+      document.getElementById('modalStatus').textContent = comic.status;
+      document.getElementById('modalTitle').textContent = comic.title;
+      document.getElementById('modalAuthor').textContent = `Karya: ${comic.author} • Kemas kini setiap ${comic.day}`;
+      document.getElementById('modalSynopsis').textContent = comic.synopsis;
+      document.getElementById('episodeCountText').textContent = `${comic.episodes.length} Episod Tersedia`;
+
+      document.getElementById('readFirstBtn').onclick = () => openReader(comicId, 0);
+
+      document.getElementById('episodeList').innerHTML = comic.episodes.map((ep, idx) => `
+        <button onclick="openReader('${comicId}', ${idx})" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-brand-cyan hover:text-white text-left transition group border border-slate-200/70 dark:border-slate-700">
+          <div>
+            <p class="font-bold text-sm">${ep.title}</p>
+            <p class="text-[11px] opacity-70">${ep.date}</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 group-hover:text-brand-cyan">Baca</span>
+        </button>
+      `).join('');
+
+      updateBookmarkButton();
+      document.getElementById('comicDetailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      document.getElementById('comicDetailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleBookmark() {
+      const id = state.activeComicId;
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(b => b !== id);
+      } else {
+        state.bookmarks.push(id);
+      }
+      localStorage.setItem('tarbiahtoon_bookmarks', JSON.stringify(state.bookmarks));
+      updateBookmarkButton();
+      updateSavedBadge();
+      if (state.showOnlySaved) renderComicGrid();
+    }
+
+    function updateBookmarkButton() {
+      const saved = state.bookmarks.includes(state.activeComicId);
+      document.getElementById('bookmarkIcon').textContent = saved ? '✅' : '🔖';
+      document.getElementById('bookmarkText').textContent = saved ? 'Disimpan' : 'Simpan';
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = state.bookmarks.length;
+    }
+
+    // 8. PEMBACA KOMIK MENEGAK (WEBTOON READER)
+    function openReader(comicId, epIdx) {
+      closeDetailModal();
+      const comic = comicsData.find(c => c.id === comicId);
+      const ep = comic.episodes[epIdx];
+      state.activeComicId = comicId;
+      state.activeEpisodeIdx = epIdx;
+
+      document.getElementById('readerComicTitle').textContent = comic.title;
+      document.getElementById('readerEpisodeTitle').textContent = ep.title;
+      document.getElementById('readerQuote').textContent = ep.quote;
+
+      // Jana Panel Komik Contoh (Boleh diganti dengan tag <img src="panel1.jpg"> sebenar)
+      document.getElementById('readerPanels').innerHTML = ep.panels.map((p, i) => `
+        <div class="bg-[#FDFBF7] text-slate-900 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-800 p-5 sm:p-7 relative">
+          <span class="absolute top-2.5 left-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Panel ${i + 1}</span>
+          
+          <!-- Buih Dialog Komik -->
+          <div class="mt-4 bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] relative">
+            <span class="text-xs font-extrabold uppercase text-brand-cyan tracking-wide block mb-1">${p.speaker}:</span>
+            <p class="font-comic text-xl sm:text-2xl leading-snug text-slate-900">"${p.text}"</p>
+          </div>
+
+          <!-- Ilustrasi SVG Ringkas Mengikut Adegan -->
+          <div class="mt-5 h-44 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center relative overflow-hidden">
+            ${getSceneIllustration(p.scene)}
+          </div>
+        </div>
+      `).join('');
+
+      // Kawalan butang episod sebelum/selepas
+      document.getElementById('btnPrevEp').disabled = epIdx === 0;
+      document.getElementById('btnNextEp').disabled = epIdx >= comic.episodes.length - 1;
+
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.getElementById('readerScrollContainer').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function getSceneIllustration(scene) {
+      const icons = {
+        alarm: `<div class="text-center"><div class="text-5xl mb-2">⏰</div><span class="text-xs font-bold text-slate-500">Suasana Pagi • Bilik Tidur</span></div>`,
+        coffee: `<div class="text-center"><div class="text-5xl mb-2">☕</div><span class="text-xs font-bold text-slate-500">Perbualan Santai • Meja Kopi</span></div>`,
+        pray: `<div class="text-center"><div class="text-5xl mb-2">🕌</div><span class="text-xs font-bold text-slate-500">Detik Muhasabah • Sejadah</span></div>`,
+        sun: `<div class="text-center"><div class="text-5xl mb-2">🌤️</div><span class="text-xs font-bold text-slate-500">Harapan Baharu • Langit Cerah</span></div>`
+      };
+      return icons[scene] || icons.sun;
+    }
+
+    function prevEpisode() {
+      if (state.activeEpisodeIdx > 0) openReader(state.activeComicId, state.activeEpisodeIdx - 1);
+    }
+
+    function nextEpisode() {
+      const comic = comicsData.find(c => c.id === state.activeComicId);
+      if (state.activeEpisodeIdx < comic.episodes.length - 1) {
+        openReader(state.activeComicId, state.activeEpisodeIdx + 1);
+      }
+    }
+
+    function closeReader() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function addQuickComment() {
+      const input = document.getElementById('commentInput');
+      if (!input.value.trim()) return;
+      const box = input.parentElement.previousElementSibling;
+      const div = document.createElement('div');
+      div.className = 'bg-slate-800/60 p-3 rounded-xl';
+      div.innerHTML = `<span class="font-bold text-brand-emerald">Anda:</span> ${input.value}`;
+      box.appendChild(div);
+      input.value = '';
+    }
+
+    // 9. TUKAR MOD GELAP / CERAH
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Mulakan aplikasi
+    init();
+  </script>
+</body>
+</html>
