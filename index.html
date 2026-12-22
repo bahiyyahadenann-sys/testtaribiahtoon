@@ -596,16 +596,20 @@
       document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
     }
 
-    // 3. FUNGSI HERO SLIDER
+  // 3. FUNGSI HERO SLIDER
     function renderHero() {
       const featured = comicsData.slice(0, 3);
       const slider = document.getElementById('heroSlider');
       const dots = document.getElementById('heroDots');
 
       slider.innerHTML = featured.map(comic => `
-        <div class="w-full h-full shrink-0 relative bg-gradient-to-br ${comic.bgGradient} flex items-center px-8 sm:px-14">
-          <!-- Corak Geometrik Islamik Halus -->
-          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+        <div class="w-full h-full shrink-0 relative bg-gradient-to-br ${comic.bgGradient} flex items-center px-8 sm:px-14 overflow-hidden">
+          <!-- Jika ada bannerImage, papar gambar. Jika tiada, papar corak titik asal -->
+          ${comic.bannerImage
+            ? `<img src="${comic.bannerImage}" alt="${comic.title}" class="absolute inset-0 w-full h-full object-cover">
+               <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>`
+            : `<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>`
+          }
           
           <div class="relative z-10 max-w-xl text-white">
             <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold tracking-wider mb-3">
