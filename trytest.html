@@ -31,7 +31,18 @@
       }
     }
   </script>
-  <style>
+ /* Animasi Mode Belek Buku */
+    .book-perspective { perspective: 1600px; }
+    @keyframes pageFlipNext {
+      0% { opacity: 0.35; transform: rotateY(30deg) scale(0.97); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes pageFlipPrev {
+      0% { opacity: 0.35; transform: rotateY(-30deg) scale(0.97); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    .animate-flip-next { animation: pageFlipNext 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left center; }
+    .animate-flip-prev { animation: pageFlipPrev 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: right center; } <style>
     /* Sembunyikan scrollbar tetapi kekalkan fungsi tatal */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -243,31 +254,44 @@
   </div>
 
 
-  <!-- MODAL 2: PEMBACA KOMIK MENEGAK (WEBTOON READER) -->
+ <!-- MODAL 2: PEMBACA KOMIK (MODE SKROL & MODE BELEK BUKU) -->
   <div id="readerModal" class="fixed inset-0 z-50 hidden bg-[#111216] text-slate-100 flex flex-col">
     <!-- Bar Atas Reader -->
-    <div class="h-14 px-4 sm:px-6 bg-[#1A1C23] border-b border-slate-800 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="closeReader()" class="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1 text-sm font-semibold">
+    <div class="min-h-14 py-2 px-3 sm:px-6 bg-[#1A1C23] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="closeReader()" class="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1 text-xs sm:text-sm font-semibold">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           Kembali
         </button>
-        <div class="truncate">
-          <span id="readerComicTitle" class="font-bold text-sm text-white block truncate"></span>
-          <span id="readerEpisodeTitle" class="text-xs text-brand-cyan block truncate"></span>
+        <div class="truncate max-w-[140px] sm:max-w-xs">
+          <span id="readerComicTitle" class="font-bold text-xs sm:text-sm text-white block truncate"></span>
+          <span id="readerEpisodeTitle" class="text-[11px] sm:text-xs text-brand-cyan block truncate"></span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="prevEpisode()" id="btnPrevEp" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold disabled:opacity-40">← Ep Sebelum</button>
-        <button onclick="nextEpisode()" id="btnNextEp" class="px-3 py-1.5 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs font-semibold disabled:opacity-40">Ep Seterusnya →</button>
+      <!-- Pilihan Mode Bacaan + Butang Episod -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Butang Tukar Mode -->
+        <div class="flex items-center bg-slate-900 p-1 rounded-lg border border-slate-700/80 text-[11px] sm:text-xs font-bold">
+          <button id="btnModeScroll" onclick="setReadMode('scroll')" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+            📜 <span class="hidden sm:inline">Skrol</span>
+          </button>
+          <button id="btnModeBook" onclick="setReadMode('book')" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+            📖 <span class="hidden sm:inline">Belek</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="prevEpisode()" id="btnPrevEp" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-semibold disabled:opacity-40">← Ep</button>
+          <button onclick="nextEpisode()" id="btnNextEp" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-white text-[11px] sm:text-xs font-semibold disabled:opacity-40">Ep →</button>
+        </div>
       </div>
     </div>
 
-    <!-- Kanvas Komik Menegak (Scrollable) -->
+    <!-- MODE 1: KANVAS KOMIK MENEGAK (SKROL) -->
     <div id="readerScrollContainer" class="flex-1 overflow-y-auto py-8 px-4 flex flex-col items-center">
       <div id="readerPanels" class="w-full max-w-xl space-y-6">
-        <!-- Panel Komik SVG / Imej akan dipaparkan di sini -->
+        <!-- Panel Komik -->
       </div>
 
       <!-- Kata-kata Hikmah & Komen Di Penghujung Episod -->
@@ -278,8 +302,8 @@
         </div>
 
         <div class="pt-5">
-          <h5 class="font-bold text-sm mb-3">Komen Pembaca (3)</h5>
-          <div class="space-y-3 text-xs">
+          <h5 class="font-bold text-sm mb-3">Komen Pembaca</h5>
+          <div id="readerCommentsList" class="space-y-3 text-xs">
             <div class="bg-slate-800/60 p-3 rounded-xl">
               <span class="font-bold text-brand-cyan">Aiman_99:</span> Sentap tapi sangat bermanfaat! Teruskan berkarya min 👍
             </div>
@@ -294,8 +318,41 @@
         </div>
       </div>
     </div>
-  </div>
 
+    <!-- MODE 2: BELEK HALAMAN SEBELAH (BUKU) -->
+    <div id="readerBookContainer" class="hidden flex-1 flex flex-col justify-between overflow-hidden px-3 sm:px-6 py-4 select-none">
+      <!-- Ruang Paparan Halaman -->
+      <div class="flex-1 flex items-center justify-center gap-2 sm:gap-5 min-h-0 book-perspective">
+        <!-- Butang Belek Kiri (Desktop) -->
+        <button id="btnPrevPageSide" onclick="prevBookPage()" class="hidden sm:flex w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-cyan text-white items-center justify-center transition shrink-0 disabled:opacity-25">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <!-- Bingkai Halaman Buku -->
+        <div id="bookPageStage" class="relative w-full max-w-2xl h-full flex items-center justify-center">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <!-- Butang Belek Kanan (Desktop) -->
+        <button id="btnNextPageSide" onclick="nextBookPage()" class="hidden sm:flex w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-cyan text-white items-center justify-center transition shrink-0 disabled:opacity-25">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Bar Kawalan Bawah (Nombor Halaman & Swipe Mobile) -->
+      <div class="pt-3 flex items-center justify-center gap-4 shrink-0">
+        <button id="btnPrevPageBottom" onclick="prevBookPage()" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-bold disabled:opacity-30 transition">
+          ← Sebelum
+        </button>
+        <span id="bookPageCounter" class="text-xs sm:text-sm font-bold text-slate-300 min-w-[110px] text-center">
+          Halaman 1 / 1
+        </span>
+        <button id="btnNextPageBottom" onclick="nextBookPage()" class="px-4 py-2 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs font-bold disabled:opacity-30 transition">
+          Seterusnya →
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- JAVASCRIPT DATA & INTERAKTIVITI -->
   <script>
@@ -580,7 +637,9 @@
       showOnlySaved: false,
       bookmarks: JSON.parse(localStorage.getItem('tarbiahtoon_bookmarks') || '[]'),
       activeComicId: null,
-      activeEpisodeIdx: 0
+      activeEpisodeIdx: 0,
+      readMode: localStorage.getItem('tarbiahtoon_readmode') || 'scroll',
+      bookPageIdx: 0
     };
 
     // 2. INISIALISASI HALAMAN
@@ -873,46 +932,165 @@
       document.getElementById('savedCountBadge').textContent = state.bookmarks.length;
     }
 
-    // 8. PEMBACA KOMIK MENEGAK (WEBTOON READER)
+    // 8. PEMBACA KOMIK (MODE SKROL & MODE BELEK BUKU)
     function openReader(comicId, epIdx) {
       closeDetailModal();
       const comic = comicsData.find(c => c.id === comicId);
       const ep = comic.episodes[epIdx];
       state.activeComicId = comicId;
       state.activeEpisodeIdx = epIdx;
+      state.bookPageIdx = 0;
 
       document.getElementById('readerComicTitle').textContent = comic.title;
       document.getElementById('readerEpisodeTitle').textContent = ep.title;
       document.getElementById('readerQuote').textContent = ep.quote;
-
-      // Jana Panel Komik Contoh (Boleh diganti dengan tag <img src="panel1.jpg"> sebenar)
-     document.getElementById('readerPanels').innerHTML = ep.panels.map((p, i) => {
-     if (typeof p === 'string') {
-       return `<img src="${p}" alt="${comic.title} - Halaman ${i + 1}" loading="lazy" class="w-full h-auto block rounded-lg shadow-lg">`;
-     }
-
-     return `
-       <div class="bg-[#FDFBF7] text-slate-900 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-800 p-5 sm:p-7 relative">
-         <span class="absolute top-2.5 left-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Panel ${i + 1}</span>
-         <div class="mt-4 bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] relative">
-           <span class="text-xs font-extrabold uppercase text-brand-cyan tracking-wide block mb-1">${p.speaker}:</span>
-           <p class="font-comic text-xl sm:text-2xl leading-snug text-slate-900">"${p.text}"</p>
-         </div>
-         <div class="mt-5 h-44 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center relative overflow-hidden">
-           ${getSceneIllustration(p.scene)}
-         </div>
-       </div>
-     `;
-   }).join('');
 
       // Kawalan butang episod sebelum/selepas
       document.getElementById('btnPrevEp').disabled = epIdx === 0;
       document.getElementById('btnNextEp').disabled = epIdx >= comic.episodes.length - 1;
 
       document.getElementById('readerModal').classList.remove('hidden');
-      document.getElementById('readerScrollContainer').scrollTop = 0;
       document.body.style.overflow = 'hidden';
+
+      applyReadModeUI();
+      renderReaderPanels();
+      renderBookPage();
     }
+
+    function setReadMode(mode) {
+      state.readMode = mode;
+      localStorage.setItem('tarbiahtoon_readmode', mode);
+      applyReadModeUI();
+      if (mode === 'book') {
+        renderBookPage();
+      }
+    }
+
+    function applyReadModeUI() {
+      const isBook = state.readMode === 'book';
+      document.getElementById('readerScrollContainer').classList.toggle('hidden', isBook);
+      document.getElementById('readerBookContainer').classList.toggle('hidden', !isBook);
+
+      const btnScroll = document.getElementById('btnModeScroll');
+      const btnBook = document.getElementById('btnModeBook');
+      btnScroll.className = `px-2.5 py-1 rounded-md transition flex items-center gap-1 ${!isBook ? 'bg-brand-cyan text-white shadow' : 'text-slate-400 hover:text-white'}`;
+      btnBook.className = `px-2.5 py-1 rounded-md transition flex items-center gap-1 ${isBook ? 'bg-brand-cyan text-white shadow' : 'text-slate-400 hover:text-white'}`;
+    }
+
+    function buildPanelHTML(p, i, comicTitle, isBookMode = false) {
+      if (typeof p === 'string') {
+        return isBookMode
+          ? `<img src="${p}" alt="${comicTitle} - Halaman ${i + 1}" class="max-h-[72vh] w-auto max-w-full mx-auto object-contain rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.7)] border border-slate-700/70 pointer-events-none">`
+          : `<img src="${p}" alt="${comicTitle} - Halaman ${i + 1}" loading="lazy" class="w-full h-auto block rounded-lg shadow-lg">`;
+      }
+
+      return `
+        <div class="w-full max-w-lg mx-auto bg-[#FDFBF7] text-slate-900 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-800 p-5 sm:p-7 relative">
+          <span class="absolute top-2.5 left-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Panel ${i + 1}</span>
+          <div class="mt-4 bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] relative">
+            <span class="text-xs font-extrabold uppercase text-brand-cyan tracking-wide block mb-1">${p.speaker}:</span>
+            <p class="font-comic text-xl sm:text-2xl leading-snug text-slate-900">"${p.text}"</p>
+          </div>
+          <div class="mt-5 h-44 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center relative overflow-hidden">
+            ${getSceneIllustration(p.scene)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReaderPanels() {
+      const comic = comicsData.find(c => c.id === state.activeComicId);
+      const ep = comic.episodes[state.activeEpisodeIdx];
+      document.getElementById('readerPanels').innerHTML = ep.panels
+        .map((p, i) => buildPanelHTML(p, i, comic.title, false))
+        .join('');
+      document.getElementById('readerScrollContainer').scrollTop = 0;
+    }
+
+    function renderBookPage(direction = '') {
+      const comic = comicsData.find(c => c.id === state.activeComicId);
+      const ep = comic.episodes[state.activeEpisodeIdx];
+      const totalPages = ep.panels.length + 1; // +1 untuk halaman penutup (Mesej Tarbiah)
+      const idx = state.bookPageIdx;
+      const stage = document.getElementById('bookPageStage');
+
+      // Tetap semula animasi flip
+      stage.classList.remove('animate-flip-next', 'animate-flip-prev');
+      void stage.offsetWidth;
+      if (direction === 'next') stage.classList.add('animate-flip-next');
+      if (direction === 'prev') stage.classList.add('animate-flip-prev');
+
+      if (idx < ep.panels.length) {
+        stage.innerHTML = `
+          <div class="relative w-full h-full flex items-center justify-center">
+            ${buildPanelHTML(ep.panels[idx], idx, comic.title, true)}
+            <!-- Zon klik kiri/kanan pada gambar untuk belek cepat -->
+            <div onclick="prevBookPage()" class="absolute inset-y-0 left-0 w-1/3 cursor-pointer" title="Halaman Sebelum"></div>
+            <div onclick="nextBookPage()" class="absolute inset-y-0 right-0 w-1/3 cursor-pointer" title="Halaman Seterusnya"></div>
+          </div>
+        `;
+      } else {
+        // Halaman Terakhir: Mesej Tarbiah & Butang Episod Seterusnya
+        const hasNextEp = state.activeEpisodeIdx < comic.episodes.length - 1;
+        stage.innerHTML = `
+          <div class="w-full max-w-md bg-[#1A1C23] rounded-2xl p-6 sm:p-8 border border-slate-700 shadow-2xl text-center space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-emerald/15 text-brand-emerald text-xs font-bold uppercase tracking-widest">
+              Tamat ${ep.title}
+            </span>
+            <p class="text-base sm:text-lg font-medium italic text-slate-100 leading-relaxed">${ep.quote}</p>
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+              ${hasNextEp
+                ? `<button onclick="nextEpisode()" class="px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs sm:text-sm font-bold transition">Baca Episod Seterusnya →</button>`
+                : `<button onclick="closeReader()" class="px-5 py-2.5 rounded-full bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold transition">Kembali Ke Senarai</button>`
+              }
+              <button onclick="setReadMode('scroll')" class="px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+                Tulis Komen (Mode Skrol)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('bookPageCounter').textContent = `Halaman ${idx + 1} / ${totalPages}`;
+      document.getElementById('btnPrevPageSide').disabled = idx === 0;
+      document.getElementById('btnPrevPageBottom').disabled = idx === 0;
+      document.getElementById('btnNextPageSide').disabled = idx >= totalPages - 1;
+      document.getElementById('btnNextPageBottom').disabled = idx >= totalPages - 1;
+    }
+
+    function nextBookPage() {
+      const comic = comicsData.find(c => c.id === state.activeComicId);
+      const ep = comic.episodes[state.activeEpisodeIdx];
+      if (state.bookPageIdx < ep.panels.length) {
+        state.bookPageIdx++;
+        renderBookPage('next');
+      }
+    }
+
+    function prevBookPage() {
+      if (state.bookPageIdx > 0) {
+        state.bookPageIdx--;
+        renderBookPage('prev');
+      }
+    }
+
+    // Sokongan papan kekunci (Arrow Kiri/Kanan) & Swipe skrin telefon untuk mode buku
+    document.addEventListener('keydown', (e) => {
+      const readerOpen = !document.getElementById('readerModal').classList.contains('hidden');
+      if (!readerOpen || state.readMode !== 'book') return;
+      if (e.key === 'ArrowRight') nextBookPage();
+      if (e.key === 'ArrowLeft') prevBookPage();
+    });
+
+    let touchStartX = 0;
+    const bookStageEl = document.getElementById('bookPageStage');
+    bookStageEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    bookStageEl.addEventListener('touchend', (e) => {
+      if (state.readMode !== 'book') return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -50) nextBookPage(); // Swipe kiri -> halaman seterusnya
+      if (diff > 50) prevBookPage();  // Swipe kanan -> halaman sebelum
+    }, { passive: true });
 
     function getSceneIllustration(scene) {
       const icons = {
@@ -943,14 +1121,13 @@
     function addQuickComment() {
       const input = document.getElementById('commentInput');
       if (!input.value.trim()) return;
-      const box = input.parentElement.previousElementSibling;
+      const box = document.getElementById('readerCommentsList');
       const div = document.createElement('div');
       div.className = 'bg-slate-800/60 p-3 rounded-xl';
       div.innerHTML = `<span class="font-bold text-brand-emerald">Anda:</span> ${input.value}`;
       box.appendChild(div);
       input.value = '';
     }
-
     // 9. TUKAR MOD GELAP / CERAH
     function toggleTheme() {
       document.documentElement.classList.toggle('dark');
