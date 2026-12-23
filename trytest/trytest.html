@@ -302,7 +302,7 @@
     // 1. PANGKALAN DATA KOMIK CONTOH
     const comicsData = [
       {
-        id: 'kopi-Kopiah',
+        id: 'kopi-kopiah',
         title: 'Kopi & Kopiah',
         author: 'Ustaz Lukis',
         genre: 'Dakwah Santai',
@@ -311,20 +311,18 @@
         rating: '4.9',
         views: '128K',
         bgGradient: 'from-amber-600 to-stone-800',
+        bannerImage: 'images/banner1.jpg',
         badge: 'BARU',
         synopsis: 'Kisah santai dua sahabat serumah di Kuala Lumpur yang menghadapi cabaran kerja, kewangan, dan ibadah harian dengan secawan kopi dan tazkirah ringkas.',
         heroDesc: 'Antara kesibukan kota dan ketenangan sujud — temui hikmah dalam secawan kopi pagi.',
         episodes: [
           {
-            title: 'Ep 1: Subuh Yang Tertangguh Tatott',
+            title: 'Ep 1: Subuh Yang Tertangguh Tatott lah',
             date: '14 Dis 2026',
             quote: '"Solat bukan sekadar kewajipan yang membebankan, ia adalah rehat bagi jiwa yang penat."',
             panels: [
-              { scene: 'alarm', speaker: 'Luqman', text: 'Alamak! Dah pukul 6:50 pagi... Terlajak lagi subuh gajah hari ni!' },
-              { scene: 'coffee', speaker: 'Hafiz', text: 'Tenang bro. Cuba tanya diri: malam tadi kita tidur lambat sebab apa?' },
-              { scene: 'pray', speaker: 'Luqman', text: 'Layan media sosial sampai jam 2 pagi... Astaghfirullah, aku zalim pada diri sendiri.' },
-              { scene: 'sun', speaker: 'Hafiz', text: 'Jom perbaiki malam ni. Tidur awal itu juga satu bentuk persediaan ibadah!' }
-            ]
+              'images/ep1-1.jpeg'
+           ]
           },
           {
             title: 'Ep 2: Niat Kerana Siapa?',
@@ -347,6 +345,7 @@
         rating: '4.8',
         views: '95K',
         bgGradient: 'from-cyan-600 to-blue-900',
+        bannerImage: 'images/banner2.jpg',
         badge: 'POPULAR',
         synopsis: 'Perjalanan Amir, seorang pelajar universiti yang cuba meninggalkan kawan-kawan toksik dan memulakan langkah hijrah walaupun penuh ujian.',
         heroDesc: 'Hijrah itu bukan bermakna terus sempurna, tetapi berani melangkah keluar dari kegelapan.',
@@ -356,8 +355,7 @@
             date: '15 Dis 2026',
             quote: '"Allah tidak melihat seberapa laju kamu berjalan, tetapi keikhlasanmu untuk tidak berhenti."',
             panels: [
-              { scene: 'alarm', speaker: 'Amir', text: 'Dulu aku fikir solat penuh 5 waktu tu susah sangat...' },
-              { scene: 'sun', speaker: 'Amir', text: 'Tapi bila dah mula jaga satu demi satu, hati rasa lapang yang luar biasa.' }
+              'images/K2ep1-1.jpeg'
             ]
           }
         ]
@@ -372,6 +370,7 @@
         rating: '5.0',
         views: '210K',
         bgGradient: 'from-emerald-700 to-slate-900',
+        bannerImage: 'images/banner3.jpg',
         badge: 'TOP 1',
         synopsis: 'Adaptasi visual kisah kepimpinan, disiplin ilmu, dan keberanian Sultan Muhammad Al-Fatih seawal usia remaja.',
         heroDesc: 'Sebaik-baik raja adalah rajanya, dan sebaik-baik tentera adalah tenteranya.',
@@ -381,16 +380,15 @@
             date: '12 Dis 2026',
             quote: '"Kejayaan besar lahir daripada disiplin yang dibina dalam senyap."',
             panels: [
-              { scene: 'pray', speaker: 'Sheikh Aqsyamsuddin', text: 'Ilmu tanpa adab ibarat pedang di tangan orang yang buta.' },
-              { scene: 'sun', speaker: 'Muhammad Muda', text: 'Saya berjanji akan menuntut ilmu dan menjaga solat malam, wahai guru.' }
+              'images/K2ep1-1.jpeg'
             ]
           }
         ]
       },
       {
-        id: 'nota-aisyah',
-        title: 'Nota Hati Aisyah',
-        author: 'Kakak Melukis',
+        id: 'Al QaQa',
+        title: 'Al QaQa',
+        author: 'TanTinTon',
         genre: 'Keluarga',
         day: 'Khamis',
         status: 'Tamat',
@@ -406,8 +404,15 @@
             date: '10 Dis 2026',
             quote: '"Redha Allah terletak pada redha kedua ibu bapa."',
             panels: [
-              { scene: 'coffee', speaker: 'Aisyah', text: 'Mak, kenapa mak selalu masak makanan kegemaran Aisyah bila Aisyah balik?' },
-              { scene: 'sun', speaker: 'Ibu', text: 'Sebab mak tahu anak mak penat bekerja di bandar. Ini cara mak peluk kamu.' }
+              'images/AlQaQaEP1.jpg'
+            ]
+          },
+      {
+            title: 'Ep 2: Niat Kerana Siapa?',
+            date: '16 Dis 2026',
+            quote: '"Amalan yang kecil boleh menjadi besar kerana niat yang ikhlas."',
+            panels: [
+              'images/AlQaQaEP2.jpg'
             ]
           }
         ]
@@ -485,6 +490,81 @@
             ]
           }
         ]
+      },
+      {
+        id: 'abang-rider',
+        title: 'Abang Rider & Hujan',
+        author: 'Pena Jalanan',
+        genre: 'Dakwah Santai',
+        day: 'Sabtu',
+        status: 'Sedang Berjalan',
+        rating: '4.8',
+        views: '58K',
+        bgGradient: 'from-sky-600 to-indigo-900',
+        badge: 'BARU',
+        synopsis: 'Kisah penghantar makanan yang sentiasa menemui hikmah rezeki, kesabaran di jalan raya, dan keajaiban bersedekah walaupun dalam keadaan sempit.',
+        heroDesc: 'Setiap titisan hujan dan jalan yang jauh ada rezeki yang Allah sudah tetapkan.',
+        episodes: [
+          {
+            title: 'Ep 1: Rezeki Di Lampu Isyarat',
+            date: '17 Dis 2026',
+            quote: '"Rezeki tidak pernah salah alamat, ia cuma menguji sejauh mana kita bersabar dan bersyukur."',
+            panels: [
+              { scene: 'coffee', speaker: 'Farid', text: 'Aduh, hujan lebat pula. Order baru masuk dua je dari pagi tadi...' },
+              { scene: 'sun', speaker: 'Pak Cik', text: 'Sabar nak, minum air ni dulu. Allah nampak penat lelah kamu mencari rezeki halal.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'usrah-kampus',
+        title: 'Usrah Malam Jumaat',
+        author: 'Kelab Seni Islam',
+        genre: 'Remaja',
+        day: 'Khamis',
+        status: 'Sedang Berjalan',
+        rating: '4.7',
+        views: '49K',
+        bgGradient: 'from-violet-600 to-fuchsia-900',
+        badge: 'REMAJA',
+        synopsis: 'Sekumpulan pelajar tahun satu yang mula berjinak-jinak menyertai usrah di surau kolej sambil mengimbangi tugasan, persahabatan dan cinta yang halal.',
+        heroDesc: 'Kawan yang baik bukan yang memuji setiap kesilapan kita, tetapi yang mengajak ke syurga.',
+        episodes: [
+          {
+            title: 'Ep 1: Kekok Tapi Tenang',
+            date: '18 Dis 2026',
+            quote: '"Carilah sahabat yang apabila kamu melihatnya, kamu teringat kepada Allah."',
+            panels: [
+              { scene: 'pray', speaker: 'Syafiq', text: 'Aku takut nak pergi usrah tu, rasa macam tak layak. Aku ni banyak dosa.' },
+              { scene: 'sun', speaker: 'Irfan', text: 'Sebab kita banyak dosalah kita kena duduk dengan orang baik-baik, Syafiq.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'rumah-tok-wan',
+        title: 'Pesan Tok Wan',
+        author: 'Warisan Qalam',
+        genre: 'Keluarga',
+        day: 'Ahad',
+        status: 'Tamat',
+        rating: '4.9',
+        views: '91K',
+        bgGradient: 'from-amber-700 to-emerald-900',
+        badge: 'TAMAT',
+        synopsis: 'Himpunan nasihat penuh makna seorang datuk kepada cucu-cucunya tentang adab makan, menjaga solat awal waktu, dan menghormati orang tua.',
+        heroDesc: 'Nasihat orang tua ibarat pelita; nampak kecil tetapi menerangi jalan gelap kita.',
+        episodes: [
+          {
+            title: 'Ep 1: Jangan Tinggal Sejadah',
+            date: '19 Dis 2026',
+            quote: '"Rumah yang sentiasa hidup dengan solat berjemaah tidak akan kering daripada keberkatan."',
+            panels: [
+              { scene: 'alarm', speaker: 'Adik', text: 'Tok Wan, kenapa Tok Wan selalu bangun sebelum azan Subuh lagi?' },
+              { scene: 'pray', speaker: 'Tok Wan', text: 'Sebab waktu tu pintu langit terbuka luas, Tok Wan nak doakan cucu-cucu Tok Wan berjaya dunia akhirat.' }
+            ]
+          }
+        ]
       }
     ];
 
@@ -526,16 +606,20 @@
       document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
     }
 
-    // 3. FUNGSI HERO SLIDER
+  // 3. FUNGSI HERO SLIDER
     function renderHero() {
       const featured = comicsData.slice(0, 3);
       const slider = document.getElementById('heroSlider');
       const dots = document.getElementById('heroDots');
 
       slider.innerHTML = featured.map(comic => `
-        <div class="w-full h-full shrink-0 relative bg-gradient-to-br ${comic.bgGradient} flex items-center px-8 sm:px-14">
-          <!-- Corak Geometrik Islamik Halus -->
-          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+        <div class="w-full h-full shrink-0 relative bg-gradient-to-br ${comic.bgGradient} flex items-center px-8 sm:px-14 overflow-hidden">
+          <!-- Jika ada bannerImage, papar gambar. Jika tiada, papar corak titik asal -->
+          ${comic.bannerImage
+            ? `<img src="${comic.bannerImage}" alt="${comic.title}" class="absolute inset-0 w-full h-full object-cover">
+               <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>`
+            : `<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>`
+          }
           
           <div class="relative z-10 max-w-xl text-white">
             <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold tracking-wider mb-3">
@@ -802,22 +886,24 @@
       document.getElementById('readerQuote').textContent = ep.quote;
 
       // Jana Panel Komik Contoh (Boleh diganti dengan tag <img src="panel1.jpg"> sebenar)
-      document.getElementById('readerPanels').innerHTML = ep.panels.map((p, i) => `
-        <div class="bg-[#FDFBF7] text-slate-900 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-800 p-5 sm:p-7 relative">
-          <span class="absolute top-2.5 left-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Panel ${i + 1}</span>
-          
-          <!-- Buih Dialog Komik -->
-          <div class="mt-4 bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] relative">
-            <span class="text-xs font-extrabold uppercase text-brand-cyan tracking-wide block mb-1">${p.speaker}:</span>
-            <p class="font-comic text-xl sm:text-2xl leading-snug text-slate-900">"${p.text}"</p>
-          </div>
+     document.getElementById('readerPanels').innerHTML = ep.panels.map((p, i) => {
+     if (typeof p === 'string') {
+       return `<img src="${p}" alt="${comic.title} - Halaman ${i + 1}" loading="lazy" class="w-full h-auto block rounded-lg shadow-lg">`;
+     }
 
-          <!-- Ilustrasi SVG Ringkas Mengikut Adegan -->
-          <div class="mt-5 h-44 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center relative overflow-hidden">
-            ${getSceneIllustration(p.scene)}
-          </div>
-        </div>
-      `).join('');
+     return `
+       <div class="bg-[#FDFBF7] text-slate-900 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-800 p-5 sm:p-7 relative">
+         <span class="absolute top-2.5 left-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Panel ${i + 1}</span>
+         <div class="mt-4 bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] relative">
+           <span class="text-xs font-extrabold uppercase text-brand-cyan tracking-wide block mb-1">${p.speaker}:</span>
+           <p class="font-comic text-xl sm:text-2xl leading-snug text-slate-900">"${p.text}"</p>
+         </div>
+         <div class="mt-5 h-44 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center relative overflow-hidden">
+           ${getSceneIllustration(p.scene)}
+         </div>
+       </div>
+     `;
+   }).join('');
 
       // Kawalan butang episod sebelum/selepas
       document.getElementById('btnPrevEp').disabled = epIdx === 0;
